@@ -10,12 +10,6 @@
     "allDeclaredFields": true
   },
   {
-    "name": "st.orm.demo.imdb.repository.DecadeMovieCount",
-    "allDeclaredConstructors": true,
-    "allPublicMethods": true,
-    "allDeclaredFields": true
-  },
-  {
     "name": "st.orm.demo.imdb.service.ExternalSummary",
     "allDeclaredConstructors": true,
     "allPublicMethods": true,
@@ -23,24 +17,6 @@
   },
   {
     "name": "st.orm.demo.imdb.service.FeaturedMovie",
-    "allDeclaredConstructors": true,
-    "allPublicMethods": true,
-    "allDeclaredFields": true
-  },
-  {
-    "name": "st.orm.demo.imdb.repository.FilmographyEntry",
-    "allDeclaredConstructors": true,
-    "allPublicMethods": true,
-    "allDeclaredFields": true
-  },
-  {
-    "name": "st.orm.demo.imdb.repository.GenreMovieCount",
-    "allDeclaredConstructors": true,
-    "allPublicMethods": true,
-    "allDeclaredFields": true
-  },
-  {
-    "name": "st.orm.demo.imdb.repository.GenreRatingStatistics",
     "allDeclaredConstructors": true,
     "allPublicMethods": true,
     "allDeclaredFields": true
@@ -82,19 +58,7 @@
     "allDeclaredFields": true
   },
   {
-    "name": "st.orm.demo.imdb.repository.PersonStatistics",
-    "allDeclaredConstructors": true,
-    "allPublicMethods": true,
-    "allDeclaredFields": true
-  },
-  {
     "name": "st.orm.demo.imdb.repository.ProlificActor",
-    "allDeclaredConstructors": true,
-    "allPublicMethods": true,
-    "allDeclaredFields": true
-  },
-  {
-    "name": "st.orm.demo.imdb.repository.RelatedMovie",
     "allDeclaredConstructors": true,
     "allPublicMethods": true,
     "allDeclaredFields": true
@@ -249,17 +213,6 @@
     "allPublicMethods": true
   },
   {
-    "name": "st.orm.demo.imdb.repository.DecadeMovieCount$serializer",
-    "allDeclaredFields": true,
-    "allDeclaredConstructors": true,
-    "allPublicMethods": true
-  },
-  {
-    "name": "st.orm.demo.imdb.repository.DecadeMovieCount$Companion",
-    "allDeclaredFields": true,
-    "allPublicMethods": true
-  },
-  {
     "name": "st.orm.demo.imdb.service.ExternalSummary$serializer",
     "allDeclaredFields": true,
     "allDeclaredConstructors": true,
@@ -278,39 +231,6 @@
   },
   {
     "name": "st.orm.demo.imdb.service.FeaturedMovie$Companion",
-    "allDeclaredFields": true,
-    "allPublicMethods": true
-  },
-  {
-    "name": "st.orm.demo.imdb.repository.FilmographyEntry$serializer",
-    "allDeclaredFields": true,
-    "allDeclaredConstructors": true,
-    "allPublicMethods": true
-  },
-  {
-    "name": "st.orm.demo.imdb.repository.FilmographyEntry$Companion",
-    "allDeclaredFields": true,
-    "allPublicMethods": true
-  },
-  {
-    "name": "st.orm.demo.imdb.repository.GenreMovieCount$serializer",
-    "allDeclaredFields": true,
-    "allDeclaredConstructors": true,
-    "allPublicMethods": true
-  },
-  {
-    "name": "st.orm.demo.imdb.repository.GenreMovieCount$Companion",
-    "allDeclaredFields": true,
-    "allPublicMethods": true
-  },
-  {
-    "name": "st.orm.demo.imdb.repository.GenreRatingStatistics$serializer",
-    "allDeclaredFields": true,
-    "allDeclaredConstructors": true,
-    "allPublicMethods": true
-  },
-  {
-    "name": "st.orm.demo.imdb.repository.GenreRatingStatistics$Companion",
     "allDeclaredFields": true,
     "allPublicMethods": true
   },
@@ -381,17 +301,6 @@
     "allPublicMethods": true
   },
   {
-    "name": "st.orm.demo.imdb.repository.PersonStatistics$serializer",
-    "allDeclaredFields": true,
-    "allDeclaredConstructors": true,
-    "allPublicMethods": true
-  },
-  {
-    "name": "st.orm.demo.imdb.repository.PersonStatistics$Companion",
-    "allDeclaredFields": true,
-    "allPublicMethods": true
-  },
-  {
     "name": "st.orm.demo.imdb.repository.ProlificActor$serializer",
     "allDeclaredFields": true,
     "allDeclaredConstructors": true,
@@ -399,17 +308,6 @@
   },
   {
     "name": "st.orm.demo.imdb.repository.ProlificActor$Companion",
-    "allDeclaredFields": true,
-    "allPublicMethods": true
-  },
-  {
-    "name": "st.orm.demo.imdb.repository.RelatedMovie$serializer",
-    "allDeclaredFields": true,
-    "allDeclaredConstructors": true,
-    "allPublicMethods": true
-  },
-  {
-    "name": "st.orm.demo.imdb.repository.RelatedMovie$Companion",
     "allDeclaredFields": true,
     "allPublicMethods": true
   },
@@ -492,12 +390,6 @@
   },
   {
     "name": "st.orm.demo.imdb.service.CastCredit",
-    "allDeclaredConstructors": true,
-    "allPublicMethods": true,
-    "allDeclaredFields": true
-  },
-  {
-    "name": "st.orm.demo.imdb.repository.ActingCreditCount",
     "allDeclaredConstructors": true,
     "allPublicMethods": true,
     "allDeclaredFields": true

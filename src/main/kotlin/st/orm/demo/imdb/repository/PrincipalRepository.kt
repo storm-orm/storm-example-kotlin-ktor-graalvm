@@ -16,6 +16,7 @@ import st.orm.template.inList
 import st.orm.template.neq
 import st.orm.template.ref
 import java.math.BigDecimal
+import st.orm.GenerateMetamodel
 
 /**
  * Query result shape: one movie in a person's filmography — the credit
@@ -23,6 +24,7 @@ import java.math.BigDecimal
  * sorting and display. Not backed by a database table or view, so it is a
  * plain data class — deliberately not a Data type.
  */
+@GenerateMetamodel
 data class FilmographyEntry(
     val principal: Principal,
     val movie: Movie,
@@ -35,6 +37,7 @@ data class FilmographyEntry(
  * rated movies. Not backed by a database table or view, so it is a plain
  * data class — deliberately not a Data type.
  */
+@GenerateMetamodel
 data class PersonStatistics(
     val movieCount: Long,
     val averageRating: BigDecimal?
@@ -46,6 +49,7 @@ data class PersonStatistics(
  * Not backed by a database table or view, so it is a plain data class —
  * deliberately not a Data type.
  */
+@GenerateMetamodel
 data class RelatedMovie(
     val movie: Movie,
     val sharedCastCount: Long
@@ -66,6 +70,7 @@ data class ProlificActor(
  * Query result shape: the number of acting credits per person, keyed by the
  * credit's foreign key, so the count needs no join to the person table.
  */
+@GenerateMetamodel
 data class ActingCreditCount(
     val person: Ref<Person>,
     val creditCount: Long

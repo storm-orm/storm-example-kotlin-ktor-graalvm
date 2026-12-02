@@ -1,5 +1,6 @@
 package st.orm.demo.imdb.repository
 
+import st.orm.GenerateMetamodel
 import st.orm.demo.imdb.model.Genre
 import st.orm.demo.imdb.model.Genre_
 import st.orm.demo.imdb.model.MovieGenre
@@ -10,6 +11,7 @@ import st.orm.repository.EntityRepository
  * for the genre navigation bar on the home page. Not backed by a database
  * table or view, so it is a plain data class — deliberately not a Data type.
  */
+@GenerateMetamodel
 data class GenreMovieCount(
     val genre: Genre,
     val movieCount: Long

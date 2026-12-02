@@ -30,6 +30,7 @@ import st.orm.demo.imdb.service.StatisticsService
 import st.orm.demo.imdb.service.PersonGalleryService
 import st.orm.demo.imdb.web.configureRouting
 import st.orm.ktor.Storm
+import st.orm.ktor.stormIntegrityViolations
 import st.orm.serialization.StormSerializers
 
 /**
@@ -120,12 +121,15 @@ private fun Application.configureObservability() {
 /**
  * Storm exceptions map to HTTP status codes centrally: a lookup of a row that
  * does not exist (getById on an unknown id) is a 404, not a 500, and a scroll
- * cursor the engine refuses is a 400. See the Error Handling section of the
- * Ktor integration docs for the full recipe, including constraint-violation
- * and optimistic-lock mappings.
+ * cursor the engine refuses is a 400. A write the database refuses for a
+ * constraint answers through stormIntegrityViolations(): a duplicate key, such
+ * as two concurrent toggles both adding a movie to the watchlist, is a 409 with
+ * a JSON body naming the field. See the Error Handling section of the Ktor
+ * integration docs for the full recipe.
  */
 private fun Application.configureErrorHandling() {
     install(StatusPages) {
+        stormIntegrityViolations()
         exception<NoResultException> { call, _ ->
             call.respondText("Not found", status = HttpStatusCode.NotFound)
         }

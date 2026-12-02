@@ -145,15 +145,32 @@ class MovieRepositoryTest {
     }
 
     @Test
-    fun `findMovieSuggestions matches a two-letter word at the start of a word`(orm: ORMTemplate) {
+    fun `findMovieSuggestions matches every word at the start of a word`(orm: ORMTemplate) {
         val movieRepository = orm.repository<MovieRepository>()
         fun titles(query: String) =
             movieRepository.findMovieSuggestions(query, 5).map { it.primaryTitle }
-        assertEquals(listOf("The Godfather"), titles("go"))
-        assertEquals(listOf("The Matrix", "The Matrix Reloaded"), titles("ma"))
-        // Inside a word it does not match: "at" is in Matrix, but starts no word.
-        assertEquals(emptyList<String>(), titles("at"))
-        // A word of one letter takes no part, so it suggests nothing.
+        assertEquals(listOf("The Matrix", "The Matrix Reloaded"), titles("mat"))
+        assertEquals(listOf("The Matrix Reloaded"), titles("mat rel"))
+        // Inside a word it does not match: "atrix" is in Matrix, but starts no word.
+        assertEquals(emptyList<String>(), titles("atrix"))
+        // The credited names match too: "kea" starts Keanu.
+        assertEquals(listOf("The Matrix", "The Matrix Reloaded"), titles("kea"))
+    }
+
+    @Test
+    fun `findMovieSuggestions matches a query of short words as the start of a title`(orm: ORMTemplate) {
+        val movieRepository = orm.repository<MovieRepository>()
+        fun titles(query: String) =
+            movieRepository.findMovieSuggestions(query, 5).map { it.primaryTitle }
+        assertEquals(listOf("Pulp Fiction"), titles("pu"))
+        // "the" is ignored as a word, yet keeps its place in the start of the title.
+        assertEquals(listOf("The Godfather"), titles("the go"))
+        // "go" and "ma" start a word of a title, not the title.
+        assertEquals(emptyList<String>(), titles("go"))
+        assertEquals(emptyList<String>(), titles("ma"))
+        // The credited names take no part until a word reaches three letters.
+        assertEquals(emptyList<String>(), titles("ke"))
+        // One letter, or no letter at all, suggests nothing.
         assertEquals(emptyList<String>(), titles("m"))
         assertEquals(emptyList<String>(), titles("  "))
     }

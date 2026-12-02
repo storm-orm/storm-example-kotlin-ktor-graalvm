@@ -19,7 +19,8 @@ interface PersonRepository : EntityRepository<Person, String> {
     /**
      * Name search with keyset scrolling. Every word of the query must occur
      * in the name, ignoring case and accents, so "reeves keanu" finds Keanu
-     * Reeves and "penelope cruz" finds Penélope Cruz. The database removes the
+     * Reeves and "penelope cruz" finds Penélope Cruz; a query of words under
+     * three letters matches the start of the name. The database removes the
      * accents from the names and the query alike ([folded]), through the
      * expression its trigram index is built on. A name equal to the query
      * comes first and a name starting with it next; scroll follows the ranks.
@@ -36,13 +37,16 @@ interface PersonRepository : EntityRepository<Person, String> {
     /**
      * Name suggestions for the search auto-complete. Like the movie
      * suggestions it uses suggest, so every keystroke reads the trigram
-     * index of V1: a word of three letters or more matched anywhere in a
-     * name and a word of two at the start of one, so in "de niro" "niro"
-     * matches anywhere and "de" at the start of a word. A word of one letter
-     * takes no part, so an input of such words alone suggests nothing. No
-     * words are ignored: the particles of names, such as "de" and "van",
-     * are what the user types to find De Niro or Van Damme. They are ranked
-     * as [searchByName] ranks them, alphabetically within each rank.
+     * index of V1 and every word matches at the start of a word of the name:
+     * "ree" suggests Keanu Reeves but not Morgan Freeman, whom the search
+     * page finds. A query of words under three letters matches the start of
+     * the name, so "ke" suggests Keanu Reeves; once a word reaches three
+     * letters, a shorter one is tested only on the names it found, so in
+     * "de niro" "niro" finds the names and "de" narrows them. One letter
+     * suggests nothing. No words are ignored: the particles of names, such as
+     * "de" and "van", are what the user types to find De Niro or Van Damme.
+     * They are ranked as [searchByName] ranks them, alphabetically within
+     * each rank.
      */
     fun findNameSuggestions(query: String, limit: Int): List<Person> {
         val name = searchText(query)

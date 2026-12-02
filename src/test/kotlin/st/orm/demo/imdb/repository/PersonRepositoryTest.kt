@@ -26,25 +26,39 @@ class PersonRepositoryTest {
     }
 
     @Test
-    fun `findNameSuggestions orders by name`(orm: ORMTemplate, capture: SqlCapture) {
+    fun `findNameSuggestions ranks a name starting with the query first, then by name`(orm: ORMTemplate, capture: SqlCapture) {
         val personRepository = orm.repository<PersonRepository>()
         val suggestions = capture.execute {
-            personRepository.findNameSuggestions("ree", 10)
+            personRepository.findNameSuggestions("rob", 10)
         }
         capture.printStatements("findNameSuggestions")
-        assertEquals(listOf("Keanu Reeves", "Morgan Freeman"), suggestions.map { it.primaryName })
+        assertEquals(1, capture.count(Operation.SELECT))
+        assertEquals(listOf("Robert De Niro", "Robin Wright", "Tim Robbins"), suggestions.map { it.primaryName })
     }
 
     @Test
-    fun `findNameSuggestions matches a two-letter word at the start of a word`(orm: ORMTemplate) {
+    fun `findNameSuggestions matches every word at the start of a word`(orm: ORMTemplate) {
         val personRepository = orm.repository<PersonRepository>()
         fun names(query: String) =
             personRepository.findNameSuggestions(query, 10).map { it.primaryName }
-        // "fr" starts the second word of Morgan Freeman's name.
-        assertEquals(listOf("Morgan Freeman"), names("fr"))
-        // "an" is in Keanu and Morgan, but starts no word.
-        assertEquals(emptyList<String>(), names("an"))
-        // A word of one letter takes no part, so it suggests nothing.
+        // "free" starts the second word of Morgan Freeman's name; "ree" starts no word of it.
+        assertEquals(listOf("Morgan Freeman"), names("free"))
+        assertEquals(listOf("Keanu Reeves"), names("ree"))
+        // "niro" finds the name and "de", shorter than three letters, narrows it.
+        assertEquals(listOf("Robert De Niro"), names("de niro"))
+        assertEquals(emptyList<String>(), names("al niro"))
+    }
+
+    @Test
+    fun `findNameSuggestions matches a query of short words as the start of the name`(orm: ORMTemplate) {
+        val personRepository = orm.repository<PersonRepository>()
+        fun names(query: String) =
+            personRepository.findNameSuggestions(query, 10).map { it.primaryName }
+        assertEquals(listOf("Keanu Reeves"), names("ke"))
+        assertEquals(listOf("Al Pacino"), names("al pa"))
+        // "fr" starts the second word of Morgan Freeman's name, not the name.
+        assertEquals(emptyList<String>(), names("fr"))
+        // One letter suggests nothing.
         assertEquals(emptyList<String>(), names("k"))
     }
 

@@ -29,7 +29,9 @@ INSERT INTO person (id, primary_name, birth_year, death_year) VALUES
     ('nm0000151', 'Morgan Freeman', 1937, NULL),
     ('nm0000209', 'Tim Robbins', 1958, NULL),
     ('nm0000237', 'John Travolta', 1954, NULL),
-    ('nm0000199', 'Al Pacino', 1940, NULL);
+    ('nm0000199', 'Al Pacino', 1940, NULL),
+    ('nm0000134', 'Robert De Niro', 1943, NULL),
+    ('nm0000705', 'Robin Wright', 1966, NULL);
 
 INSERT INTO principal (movie_id, ordering, person_id, category, characters) VALUES
     ('tt0133093', 1, 'nm0000206', 'actor', 'Neo'),
