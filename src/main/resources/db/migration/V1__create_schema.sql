@@ -84,8 +84,8 @@ CREATE INDEX idx_movie_view_viewed_at ON movie_view (viewed_at DESC);
 -- function to the column and to the input alike (see SearchText.kt). A leading
 -- wildcard rules out a btree index; trigram GIN indexes on exactly that
 -- expression serve it, for words of three characters or more. The suggestions
--- match a word of two characters at the start of a word instead, which the same
--- indexes serve, and leave out a word of one.
+-- match each word at the start of a word, and a query of shorter words matches
+-- the start of the title or name, which the same indexes serve.
 CREATE EXTENSION IF NOT EXISTS pg_trgm;
 CREATE EXTENSION IF NOT EXISTS unaccent;
 
