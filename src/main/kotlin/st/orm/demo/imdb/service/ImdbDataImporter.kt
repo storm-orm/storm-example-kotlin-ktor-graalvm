@@ -5,6 +5,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapNotNull
 import kotlinx.coroutines.runBlocking
 import org.slf4j.LoggerFactory
+import st.orm.AcceptAdvice
 import st.orm.demo.imdb.model.Genre
 import st.orm.demo.imdb.model.Movie
 import st.orm.demo.imdb.model.MovieGenre
@@ -45,6 +46,10 @@ import java.util.zip.GZIPInputStream
  * the movie pass, so the genres and their junction rows are written as a
  * single write set. Dataset files are downloaded once and cached locally; the
  * import is skipped entirely when movie data is already present.
+ *
+ * The parsing steps key the dataset lines by their IMDB ids rather than by
+ * refs: the ids are how the files refer to each other, and the rows they name
+ * are still being written.
  */
 class ImdbDataImporter(
     private val movieRepository: MovieRepository,
@@ -74,7 +79,13 @@ class ImdbDataImporter(
      * Runs the import during application startup, blocking until it finishes.
      * The Ktor equivalent of Spring's ApplicationRunner: it is invoked once
      * from Application.module() after Flyway and the Storm plugin are ready.
+     *
+     * The whole import is one transaction, which holds its connection while
+     * the dataset files are read between the writes. That is the point: a
+     * failure rolls everything back, so the idle-transaction advice is
+     * accepted here.
      */
+    @AcceptAdvice("idle-transaction")
     fun import() {
         if (movieRepository.count() > 0) {
             logger.info("Movie data already present, skipping IMDB import.")

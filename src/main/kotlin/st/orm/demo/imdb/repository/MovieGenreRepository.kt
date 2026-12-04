@@ -1,6 +1,7 @@
 package st.orm.demo.imdb.repository
 
 import kotlinx.serialization.Serializable
+import st.orm.GenerateMetamodel
 import st.orm.demo.imdb.model.Genre
 import st.orm.demo.imdb.model.Movie
 import st.orm.demo.imdb.model.MovieGenre
@@ -10,7 +11,6 @@ import st.orm.demo.imdb.model.Rating
 import st.orm.demo.imdb.model.Rating_
 import st.orm.demo.imdb.serialization.BigDecimalAsStringSerializer
 import st.orm.repository.EntityRepository
-import st.orm.repository.select
 import st.orm.template.eq
 import java.math.BigDecimal
 
@@ -19,6 +19,7 @@ import java.math.BigDecimal
  * backed by a database table or view, so it is a plain data class —
  * deliberately not a Data type.
  */
+@GenerateMetamodel
 @Serializable
 data class GenreRatingStatistics(
     val genre: Genre,
@@ -42,7 +43,7 @@ interface MovieGenreRepository : EntityRepository<MovieGenre, MovieGenrePk> {
      * The aggregate expressions live in templates; everything else is code.
      */
     fun findGenreRatingStatistics(minimumMovieCount: Int, limit: Int) =
-        select<GenreRatingStatistics, _, _> { "${Genre::class}, AVG(${Rating_.averageRating}), COUNT(*)" }
+        select(GenreRatingStatistics::class) { "${Genre::class}, AVG(${Rating_.averageRating}), COUNT(*)" }
             .innerJoin<Rating>().on<Movie>()
             .groupBy(MovieGenre_.genre)
             .having { "COUNT(*) >= $minimumMovieCount" }
