@@ -17,8 +17,14 @@ time, exactly what the Spring hints register:
 - every Data type (entities and projections) with constructors, methods, and
   fields, including compound primary keys and inline components reached
   through constructor signatures, and the kotlinx.serialization companions;
-- every repository interface as a JDK proxy shape, with the Kotlin
-  `$DefaultImpls` classes for default methods;
+- every query result type marked `@GenerateMetamodel`, such as
+  `GenreMovieCount` or `FilmographyEntry`, registered the same way, so the
+  plain data classes a query selects into need no reflection entries of
+  their own;
+- every repository interface: on GraalVM for JDK 24 and up as the class
+  Storm writes for it during the build, so the image calls the repository
+  directly and keeps only the methods the app uses; on an older GraalVM as a
+  JDK proxy shape, with the Kotlin `$DefaultImpls` classes for default methods;
 - converters for reflective construction.
 
 The feature activates automatically through storm-core's
@@ -26,7 +32,7 @@ The feature activates automatically through storm-core's
 the image build it reports:
 
 ```
-Storm: registered 11 data types, 0 converters, and 11 repositories from the type index.
+Storm: registered 13 data types, 7 query result types, 0 entity callbacks, 0 converters, and 9 repositories (9 as generated classes) from the type index.
 ```
 
 The Ktor plugin's repository auto-registration reads the same index at
@@ -43,7 +49,7 @@ covers the rest of the stack:
 | Entry | Why |
 |---|---|
 | `ApplicationKt` reflection | Ktor's `EngineMain` resolves the configured module function reflectively from `application.conf`. |
-| View models with their kotlinx companions | Response and template shapes (`SearchSuggestions`, `HomeView`, ...) are serialized through runtime serializer lookup and read by Thymeleaf expressions. |
+| View models with their kotlinx companions | Response and template shapes that Storm does not select into (`SearchSuggestions`, `HomeView`, ...) are serialized through runtime serializer lookup and read by Thymeleaf expressions. |
 | Thymeleaf/OGNL-facing JDK types | Template expressions invoke methods reflectively on `#numbers`-style utility objects and plain JDK value and collection types. |
 | ktor-network selector fields | The CIO engine initializes atomic field updaters over `InterestSuspensionsMap` and the socket classes. |
 | Resources | `templates/`, `static/`, `db/migration/`, `application.conf`, `logback.xml`. |
@@ -94,7 +100,7 @@ The application also still runs on the JVM with `./gradlew run`.
 
 Measured on an Apple M-series MacBook: the binary is a 97 MB self-contained
 executable that reports `Application started in 0.129 seconds`, including the
-Flyway check and Storm validating all 11 entities against the live schema.
+Flyway check and Storm validating all 9 entities against the live schema.
 
 ## Testing
 
@@ -125,7 +131,7 @@ src/main/kotlin/st/orm/demo/imdb/
 ├── Application.kt      Ktor module: Storm plugin, Thymeleaf, DI, routing
 ├── FlywayResources.kt  Explicit Flyway resources (native images cannot scan)
 ├── Dependencies.kt     Service wiring via ktor-server-di
-├── model/              Storm entities (@PK, @FK) and projections
+├── model/              Storm entities (@PK, @FK)
 ├── repository/         EntityRepository interfaces with QueryBuilder queries
 ├── service/            Business logic in suspend `transaction { }` blocks,
 │                       plus the streaming IMDB importer

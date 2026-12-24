@@ -37,7 +37,10 @@ dependencies {
     implementation("io.ktor:ktor-server-di:$ktorVersion")
     implementation("io.ktor:ktor-server-status-pages:$ktorVersion")
     implementation("io.ktor:ktor-server-metrics-micrometer:$ktorVersion")
-    implementation("io.micrometer:micrometer-registry-prometheus:1.15.4")
+    // One Micrometer version for the registry, Ktor's metrics plugin and storm-micrometer, which
+    // needs micrometer-observation 1.17.
+    implementation(platform("io.micrometer:micrometer-bom:1.17.2"))
+    implementation("io.micrometer:micrometer-registry-prometheus")
 
     // Storm ORM: the Ktor integration and serialization modules. The Gradle plugin
     // already provides storm-kotlin, storm-core, and the metamodel processor.
